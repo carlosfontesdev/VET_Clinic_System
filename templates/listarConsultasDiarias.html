@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<h2 align ="center">Consultas de Hoje 📅</h2>
+{% if session["user_role"] == "admin" %}
+    <table border="1" cellpadding="6" align="center">
+        
+            <tr>
+                <th>Data e Hora</th><th>Nome</th><th>Espécie</th><th>Raça</th><th>Motivo</th><th>Notas</th>
+            </tr>
+
+                {% for a in animais %}
+                    <tr align="center">
+                        <td>{{ a.data_hora }}</td>
+                        <td>{{ a.nome }}</td>
+                        <td>{{ a.especie }}</td>
+                        <td>{{ a.raca }}</td>
+                        <td>{{ a.motivo }}</td>
+                        <td>{{ a.notas }}</td>
+                    </tr>
+                {% endfor %}
+    </table>
+   
+    <p align="center" style="font-family: sans-serif; margin-top: 20px;">
+        <span style="font-size: 1.3rem;">👥 Clientes Registados:</span> 
+        <br>
+        <span style="font-size: 2.2rem; font-weight: bold; vertical-align: middle; margin-left: 10px;">
+            {{ quantidadeClientes }}
+        </span>
+    </p>
+
+    <p align="center" style="font-family: sans-serif;">
+        <span style="font-size: 1.3rem;">🐾 Animais Registados:</span> 
+        <br>
+        <span style="font-size: 2.2rem; font-weight: bold; vertical-align: middle; margin-left: 10px;">
+            {{ quantidadeAnimais }}
+        </span>
+    </p>
+{% else %}
+    <table border="1" cellpadding="6" align="center">
+            <tr>
+                <th>Data e Hora</th><th>Nome</th><th>Espécie</th><th>Raça</th><th>Motivo</th><th>Notas</th>
+            </tr>
+
+                {% for a in animais %}
+                    <tr align="center">
+                        <td>{{ a.data_hora }}</td>
+                        <td>{{ a.nome }}</td>
+                        <td>{{ a.especie }}</td>
+                        <td>{{ a.raca }}</td>
+                        <td>{{ a.motivo }}</td>
+                        <td>{{ a.notas }}</td>
+                    </tr>
+                {% endfor %}
+    </table>
+ {% endif %}
+
+{% endblock %}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>SCAR Clinica Veterinária</title>
+</head>
+<body style="margin: 0; background-color: #a6b3a9; display: flex; flex-direction: column; min-height: 100vh; font-family: sans-serif;">
+
+    <div align="center" style="padding: 20px 0;">
+        <h1 align="center"> SCAR Clinica Veterinária 🐕 </h1>
+        
+        {% if session["user_role"] == "admin" %}
+            <a href="{{ url_for('listarConsultasDiarias') }}">Info</a> |
+            <a href="{{ url_for('users' )}}">Users </a> |
+            <a href="{{ url_for('clientes') }}">Clientes</a> |
+            <a href="{{ url_for('animais') }}">Animais</a> |
+            <a href="{{ url_for('consultas') }}">Consultas</a>
+            | <a href="{{ url_for('logout') }}">Logout</a>
+            <p class="status-login" style="margin-top: 10px; font-weight: 300;">
+                Logado como: <strong>{{ session.username }}</strong> ({{ session.user_role }})
+            </p>
+        {% elif session["user_role"] == "staff" %}
+            <a href="{{ url_for('listarConsultasDiarias') }}">Consultas Diarias</a> |
+            <a href="{{ url_for('clientes') }}">Clientes</a> |
+            <a href="{{ url_for('animais') }}">Animais</a> |
+            <a href="{{ url_for('consultas') }}">Consultas</a>
+            | <a href="{{ url_for('logout') }}">Logout</a>
+            <p class="status-login" style="margin-top: 10px; font-weight: 300;">
+                Logado como: <strong>{{ session.username }}</strong> ({{ session.user_role }})
+            </p>
+        {% elif session["user_role"]== "cliente" %}
+            <a href="{{ url_for('index') }}">Página Inicial</a> |
+            <a href="{{ url_for('dadosPessoais')}}">Dados Pessoais</a> |
+            <a href="{{ url_for('dadosAnimais')}}">Dados Dos Seus Animais</a> |
+            <a href="{{ url_for('consultasDosSeusAnimais')}}">Consultas Dos Seus Animais</a> |
+            <a href="{{ url_for('mudarPassword') }}">Mudar Password</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+            <p class="status-login" style="margin-top: 10px; font-weight: 300;">
+                Logado como: <strong>{{ session.username }}</strong> ({{ session.user_role }})
+            </p>
+        {% else %}
+            <a href="{{ url_for('index') }}">Página Inicial</a> |
+            <a href="{{ url_for('login')}}">Login </a> 
+        {% endif %}
+
+       
+    </div>
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+          <ul align="center">
+              {% for m in msgs %}
+                    {{ m }}
+              {% endfor %}
+          </ul>
+      {% endif %}
+    {% endwith %}
+    
+    {% block content %}{% endblock%}

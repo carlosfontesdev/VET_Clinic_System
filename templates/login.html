@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<body align="center">
+    <h1>Login</h1>
+
+    
+    
+    <form method="post">
+        <p>
+            Email:<br>
+            <input type="text" name="email" required>
+        </p>
+
+        <p>
+            Password:<br>
+            <input type="password" name="password" required>
+        </p>
+
+        <button type="submit">Entrar</button>
+
+    </form>
+{% endblock %}

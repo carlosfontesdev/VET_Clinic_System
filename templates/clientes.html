@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 align ="center"> Lista de Clientes </h2>
+
+<table border="1" cellpadding="6" align="center">
+
+    {% if session["user_role"] == "admin" %}
+        <p align = "center"><a href="/novoCliente">+ Novo Cliente</a></p>
+        <tr>
+            <th>ID</th><th>Nome</th><th>Telefone</th><th>Email</th><th>Morada</th><th>Criado em</th><th>Ações</th>
+        </tr> 
+            
+
+            {% for u in clientes %}
+            <tr align="center">
+                <td>{{ u.id }}</td>
+                <td>{{ u.nome }}</td>
+                <td>{{ u.telefone }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.morada }}</td>
+                <td>{{ u.created_at }}</td>
+
+                <td>
+                    <a href="/editarCliente/{{ u.id }}" sytle="display:inline;">Editar</a>
+                    <form action="/apagarCliente/{{ u.id }}" method="post" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Tem a certeza que quer apagar?')">Apagar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+    {% else %}
+         <p align = "center"><a href="/novoCliente">+ Novo Cliente</a></p>
+        <tr>
+            <th>Nome</th><th>Telefone</th><th>Email</th><th>Morada</th><th>Criado em</th><th>Ações</th>
+        </tr>
+
+            {% for u in clientes %}
+            <tr align="center">
+                
+                <td>{{ u.nome }}</td>
+                <td>{{ u.telefone }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.morada }}</td>
+                <td>{{ u.created_at }}</td>
+
+                <td>
+                    <a href="/editarCliente/{{ u.id }}" sytle="display:inline;">Editar</a>
+                </td>
+            </tr>
+            {% endfor %}
+    {% endif %}
+           
+</table>
+{% endblock %}

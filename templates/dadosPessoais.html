@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 align ="center"> Dados Pessoais</h2>
+    <br>
+<table border="1" cellpadding="6" align="center">
+    {% for c in clientes %}  
+    <tr>
+        <th>Nome</th>
+        <td>{{ c.nome }}</td>
+    </tr>
+    <tr>
+        <th>Telefone</th>
+        <td>{{ c.telefone }}</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>{{ c.email }}</td>
+    </tr>
+    <tr>
+        <th>Morada</th>
+        <td>{{ c.morada }}</td>
+    </tr>
+    
+    {% endfor %}
+</table>
+{% endblock %}

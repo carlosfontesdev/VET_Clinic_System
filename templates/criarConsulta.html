@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+</head>
+<body align="center" style="background-color: #a6b3a9; width: 100%; padding: 20px 0;">
+  <h1>{{ titulo }}</h1>
+
+  <form method="post">
+        <p>
+            Animal:<br>
+            <select name="animal_id" required>
+                <option value="">--selecione--</option>
+                {% for a in animais %}
+                    <option value="{{a.id}}"
+                        {% if consultas and consultas.animal_id == a.id %}selected{% endif %}>
+                        {{ a.nome }} (ID {{ a.id }})
+                    </option>
+                {% endfor %}   
+            </select>
+        
+        </p>
+
+        <p>
+            Data e Hora:<br>
+            <input type="datetime-local" name="data_hora" required value="{{ consultas.data_hora if consultas else  '' }}">
+        </p>
+
+        <p>
+            Motivo:<br>
+            <input type="text" name="motivo" required value="{{ consultas.motivo if consultas else  ''}}">
+        </p>
+        <p>
+            Notas:<br>
+            <input type="text" name="notas" required value="{{ consultas.notas if consultas else  ''}}">
+        </p>
+
+   
+    <button type="submit">Guardar</button>
+    <a href="/">Cancelar</a>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 align ="center"> Lista de Animais</h2>
+
+<table border="1" cellpadding="6" align="center">
+
+    {% if session["user_role"] == "admin" %}
+        <p align = "center"><a href="/novoAnimal">+ Novo Animal</a></p>
+        <tr>
+            <th>ID Animal</th><th>Nome do Dono</th><th>Nome do Animal</th><th>Espécie</th><th>Raça</th><th>Data Nascimento</th><th>Criado em</th><th>Ações</th>
+        </tr>
+
+            {% for u in animais %}
+                
+                    <tr align="center">
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.nomeCliente}}</td>
+                        <td>{{ u.nome }}</td>
+                        <td>{{ u.especie }}</td>
+                        <td>{{ u.raca }}</td>
+                        <td>{{ u.data_nascimento }}</td>
+                        <td>{{ u.created_at }}</td>
+
+                        <td>
+                            <a href="/editarAnimal/{{ u.id }}" sytle="display:inline;">Editar</a>
+                            <form action="/apagarAnimal/{{ u.id }}" method="post" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Tem a certeza que quer apagar?')">Apagar</button>
+                            </form>
+                        </td>
+                    </tr>
+                
+            {% endfor %}
+    {% else %}
+        <p align = "center"><a href="/novoAnimal">+ Novo Animal</a></p>
+        <tr>
+            <th>Nome do Dono</th><th>Nome do Animal</th><th>Espécie</th><th>Raça</th><th>Data Nascimento</th><th>Criado em</th><th>Ações</th>
+        </tr>
+
+            {% for u in animais %}
+                
+                    <tr align="center">
+                        
+                        <td>{{ u.nomeCliente}}</td>
+                        <td>{{ u.nome }}</td>
+                        <td>{{ u.especie }}</td>
+                        <td>{{ u.raca }}</td>
+                        <td>{{ u.data_nascimento }}</td>
+                        <td>{{ u.created_at }}</td>
+
+                        <td>
+                            <a href="/editarAnimal/{{ u.id }}" sytle="display:inline;">Editar</a>
+                        </td>
+                    </tr>
+                
+            {% endfor %}
+    {% endif %}
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if consultas %}
+    <h2 align ="center">Consultas 📅</h2>
+    <table border="1" cellpadding="6" align="center">
+            
+                <tr>
+                    <th>Animal</th><th>Data e Hora</th><th>Motivo</th><th>Notas</th>
+
+                    {% for c in consultas %}
+                        <tr align="center">
+                            <td>{{ c.nome }}</td>
+                            <td>{{ c.data_hora }}</td>
+                            <td>{{ c.motivo }}</td>
+                            <td>{{ c.notas }}</td>
+                        </tr>
+                    {% endfor %}
+    </table>
+{% else %}
+     <h3 align="center">Não têm consultas marcadas de momento!</h3>
+{% endif %}
+{% endblock %}

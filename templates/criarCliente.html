@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+</head>
+<body align="center" style="background-color: #a6b3a9; width: 100%; padding: 20px 0;">
+  <h1>{{ titulo }}</h1>
+    {% with msgs = get_flashed_messages() %}
+      {% if msgs %}
+          <ul>
+              {% for m in msgs %}
+                {{ m }}
+              {% endfor %}
+          </ul>
+      {% endif %}
+    {% endwith %}
+  <form method="post">
+    <p>
+      Nome:<br>
+      <input type="text" name="nome" required value="{{ clientes.nome if clientes else '' }}">
+    </p>
+
+    <p>
+      Telefone:<br>
+      <input type="text" name="telefone" required value="{{ clientes.telefone if clientes else '' }}">
+    </p>
+
+    <p>
+        Email:<br>
+        <input type="text" name="email" required value="{{ clientes.email if clientes else ''}}">
+    </p>
+     <p>
+      Morada:<br>
+      <input type="text" name="morada" required value="{{ clientes.morada if clientes else ''}}">
+    </p>
+
+
+   
+    <button type="submit">Guardar</button>
+    
+    <a href="/">Cancelar</a>
+  </form>
+
+</body>
+</html>

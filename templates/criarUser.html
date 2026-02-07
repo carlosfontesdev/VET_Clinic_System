@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+</head>
+<body align="center" style="background-color: #a6b3a9; width: 100%; padding: 20px 0;">
+  <h1>{{ titulo }}</h1>
+
+  <form method="post">
+    <p>
+      Username:<br>
+      <input type="text" name="username" required value="{{ users.username if users else ''}}">
+    </p>
+    <p>
+      Email:<br>
+      <input type="text" name="email" required value="{{ users.email if users else '' }}">
+    </p>
+
+    <p>
+      Password:<br>
+      <input type="password" name="password" required value="{{ users.password if users else '' }}">
+    </p>
+
+    <p>
+      Tipo (role):<br>
+      <select name="role">
+        <option value="admin" {% if users and users.role == "admin" %}selected{% endif %}>Admin</option>
+        <option value="staff" {% if users and users.role == "staff" %}selected{% endif %}>Staff</option>
+        <option value="cliente"{% if users and users.role == "cliente" %}selected{% endif %}>Cliente</option>
+      </select>
+    </p>
+   <p>
+      <label>Cliente ID (Admin e Staff nao selecionar):</label><br>
+        <select name="cliente_id" class="form-control">
+            <option value="">-- Selecione  --</option>
+            
+            {% for c in clientes %}
+                <option value="{{ c.id }}">{{ c.id }} ({{ c.nome }})</option>
+            {% endfor %}
+        </select>
+    </p>
+
+
+    <button type="submit">Guardar</button>
+    <a href="/">Cancelar</a>
+  </form>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 align ="center"> Lista de Consultas 📅</h2>
+
+<table border="1" cellpadding="6" align="center">
+
+     {% if session["user_role"] == "admin" %}
+        <p align = "center"><a href="/novaConsulta">+ Nova Consulta</a></p>
+        <tr>
+            <th>ID Consulta</th><th>Nome do Animal</th><th>Data e Hora</th><th>Motivo</th><th>Notas</th><th>Criado em</th><th>Ações</th>
+        </tr>
+
+            {% for c in consultas %}
+            <tr align="center">
+                <td>{{ c.id }}</td>
+                <td>{{ c.nomeAnimal}}</td>
+                <td>{{ c.data_hora }}</td>
+                <td>{{ c.motivo }}</td>
+                <td>{{ c.notas }}</td>
+                <td>{{ c.created_at }}</td>
+
+                <td>
+                    <a href="/editarConsulta/{{ c.id }}" sytle="display:inline;">Editar</a>
+                    <form action="/apagarConsulta/{{ c.id }}" method="post" style="display:inline;">
+                        <button type="submit" onclick="return confirm('Tem a certeza que quer apagar?')">Apagar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+    {% else %}
+        <p align = "center"><a href="/novaConsulta">+ Nova Consulta</a></p>
+        <tr>
+            <th>Nome do Animal</th><th>Data e Hora</th><th>Motivo</th><th>Notas</th><th>Criado em</th><th>Ações</th>
+        </tr>
+
+            {% for c in consultas %}
+            <tr align="center">
+                
+                <td>{{ c.nomeAnimal }}</td>
+                <td>{{ c.data_hora }}</td>
+                <td>{{ c.motivo }}</td>
+                <td>{{ c.notas }}</td>
+                <td>{{ c.created_at }}</td>
+
+                <td>
+                    <a href="/editarConsulta/{{ c.id }}" sytle="display:inline;">Editar</a>
+                    
+                </td>
+            </tr>
+            {% endfor %}
+    {% endif %}
+</table>
+{% endblock %}

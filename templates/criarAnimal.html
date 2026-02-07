@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>{{ titulo }}</title>
+</head>
+<body align="center" style="background-color: #a6b3a9; width: 100%; padding: 20px 0;">
+  <h1>{{ titulo }}</h1>
+
+  <form method="post">
+        <p>
+            Dono (cliente):<br>
+            <select name="cliente_id" required>
+                <option value="">--selecione--</option>
+                {% for c in clientes %}
+                    <option value="{{c.id}}"
+                        {% if animais and animais.cliente_id == c.id %}selected{% endif %}>
+                        {{ c.nome }} (ID {{ c.id }})
+                    </option>
+                {% endfor %}   
+            </select>
+        
+        </p>
+
+        <p>
+            Nome Animal:<br>
+            <input type="text" name="nome" required value="{{ animais.nome if animais else  '' }}">
+        </p>
+
+        <p>
+            Espécie:<br>
+            <input type="text" name="especie" required value="{{ animais.especie if animais else  ''}}">
+        </p>
+        <p>
+            Raça:<br>
+            <input type="text" name="raca" required value="{{ animais.raca if animais else  ''}}">
+        </p>
+
+        <p>
+            Data Nascimento:<br>
+            <input type="date" name="data_nascimento" required value="{{ animais.data_nascimento if animais else ''}}">
+        </p>
+
+
+   
+    <button type="submit">Guardar</button>
+    <a href="/">Cancelar</a>
+  </form>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 

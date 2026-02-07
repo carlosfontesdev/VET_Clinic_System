@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if animais %}
+    <h2 align ="center"> Seus Animais</h2>
+        <br>
+    <table border="1" cellpadding="6" align="center">
+
+        <tr>
+            <th>Nome</th><th>Espécie</th><th>Raça</th><th>Data de Nascimento</th>
+        </tr>
+
+        {% for a in animais %}     
+        <tr align="center">
+            <td>{{ a.nome }}</td>
+            <td>{{ a.especie }}</td>
+            <td>{{ a.raca }}</td>
+            <td>{{ a.data_nascimento }}</td>
+        </tr>    
+        {% endfor %}
+    </table>
+{% else %}
+    <h3 align="center">Ainda não têm animais registados!!</h3>
+{% endif%}
+{% endblock %}

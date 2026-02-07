@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 align ="center"> Lista de Users (Admin e Staff)</h2>
+
+<table border="1" cellpadding="6" align="center">
+    <p align = "center"><a href="/criarUser">+ Novo User</a></p>
+    <tr>
+        <th>ID</th><th>Username</th><th>Email</th><th>Password</th><th>Role</th><th>Criado em</th><th>Ações</th>
+    </tr>
+
+        {% for u in users %}
+        <tr align="center">
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.password }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.created_at }}</td>
+
+            <td>
+                <a href="/editarUser/{{ u.id }}" sytle="display:inline;">Editar</a>
+                <form action="/apagarUser/{{ u.id }}" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Tem a certeza que quer apagar?')">Apagar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+</table>
+
+<h2 align ="center"> Lista de Users (Clientes)</h2>
+
+<table border="1" cellpadding="6" align="center">
+    <p align = "center"><a href="/criarUser">+ Novo User</a></p>
+    <tr>
+        <th>ID</th><th>Username</th><th>Email</th><th>Password</th><th>Role</th><th>Cliente ID</th><th>Criado em</th><th>Ações</th>
+    </tr>
+
+        {% for c in clientes %}
+        <tr align="center">
+            <td>{{ c.id }}</td>
+            <td>{{ c.username }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.password }}</td>
+            <td>{{ c.role }}</td>
+            <td>{{ c.cliente_id }}</td>
+            <td>{{ c.created_at }}</td>
+
+            <td>
+                <a href="/editarUser/{{ c.id }}" sytle="display:inline;">Editar</a>
+                <form action="/apagarUser/{{ c.id }}" method="post" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Tem a certeza que quer apagar?')">Apagar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+</table>
+{% endblock %}
