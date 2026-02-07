@@ -8,15 +8,15 @@ Sistema de gestão hospitalar veterinária desenvolvido em **Python** com a fram
 
 ### 1. Dashboard e Resumo Diário
 Visualização rápida do total de clientes, animais registados e consultas agendadas para o dia.
-![Dashboard](static/dashboard.png)
+![Dashboard](static/info.png)
 
 ### 2. Gestão de Utilizadores
 Controlo de acessos detalhado para administradores, equipa técnica e clientes.
-![Lista de Users](static/users.png)
+![Lista de Users](static/user.png)
 
 ### 3. Registo de Animais
 Base de dados completa com informações sobre espécie, raça e histórico de donos.
-![Lista de Animais](static/animais.png)
+![Lista de Animais](static/animal.png)
 
 ---
 
